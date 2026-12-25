@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Play Sahra Douz</title>
+<meta name="description" content="You reach the souk of Douz with empty hands. Carry crates, buy and sell, and go farther into the sand each time. A free 3D game for Android and the browser.">
+<meta name="theme-color" content="#ff9d86">
+<meta property="og:title" content="Play Sahra Douz">
+<meta property="og:description" content="You reach the souk of Douz with empty hands. Carry crates, buy and sell, and go farther into the sand each time. A free 3D game for Android and the browser.">
+<meta property="og:image" content="https://voykastudio.github.io/Sahra-Douz2/assets/og.jpg">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/play.css">
+<script>for(const k of['pagereveal','pageswap'])addEventListener(k,e=>{const v=e.viewTransition;if(v)for(const q of[v.ready,v.finished,v.updateCallbackDone])q&&q.catch(()=>{})})</script>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<main id="gate" data-almost="Nearly there. The souk opens in a moment." data-load="The caravan is on its way..." data-fail="The game could not open in this browser. Try another browser, or the Android version.">
+  <a class="back" href="../en/">Back to the site</a>
+  <h1 lang="en" dir="ltr" aria-label="Play Sahra Douz">Sahra Douz</h1>
+  <div class="way" aria-hidden="true"><i class="stars"></i><i class="walkers"></i><b></b></div>
+  <p id="say" role="status">The game loads in your browser: about 17 to 40 MB the first time. For now it speaks the Arabic of Douz.</p>
+  <progress id="bar" max="100" value="0" aria-label="The caravan is on its way..." hidden></progress>
+  <button id="start" type="button">Load the game</button>
+  <a id="get" href="../download/SahraDouz-0.7.0.apk" download hidden>Download for Android</a>
+  <p class="turn">Turn your phone sideways, the game is better that way.</p>
+</main>
+<noscript><p style="position:relative;z-index:3;padding:1rem">The game could not open in this browser. Try another browser, or the Android version.</p></noscript>
+<script src="../assets/play.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Jouer à Sahra Douz</title>
+<meta name="description" content="Tu arrives au souk de Douz les mains vides. Tu portes des caisses, tu achètes, tu vends, et tu vas chaque fois plus loin dans le sable. Jeu 3D gratuit, sur Android et dans le navigateur.">
+<meta name="theme-color" content="#ff9d86">
+<meta property="og:title" content="Jouer à Sahra Douz">
+<meta property="og:description" content="Tu arrives au souk de Douz les mains vides. Tu portes des caisses, tu achètes, tu vends, et tu vas chaque fois plus loin dans le sable. Jeu 3D gratuit, sur Android et dans le navigateur.">
+<meta property="og:image" content="https://voykastudio.github.io/Sahra-Douz2/assets/og.jpg">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/play.css">
+<script>for(const k of['pagereveal','pageswap'])addEventListener(k,e=>{const v=e.viewTransition;if(v)for(const q of[v.ready,v.finished,v.updateCallbackDone])q&&q.catch(()=>{})})</script>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<main id="gate" data-almost="On arrive. Le souk ouvre dans un instant." data-load="La caravane est en route..." data-fail="Le jeu n’a pas pu s’ouvrir dans ce navigateur. Essaie un autre navigateur, ou la version Android.">
+  <a class="back" href="../fr/">Retour au site</a>
+  <h1 lang="en" dir="ltr" aria-label="Jouer à Sahra Douz">Sahra Douz</h1>
+  <div class="way" aria-hidden="true"><i class="stars"></i><i class="walkers"></i><b></b></div>
+  <p id="say" role="status">Le jeu se charge dans le navigateur : entre 17 et 40 Mo la première fois. Pour l’instant, il parle l’arabe de Douz.</p>
+  <progress id="bar" max="100" value="0" aria-label="La caravane est en route..." hidden></progress>
+  <button id="start" type="button">Charger le jeu</button>
+  <a id="get" href="../download/SahraDouz-0.7.0.apk" download hidden>Télécharger pour Android</a>
+  <p class="turn">Tourne ton téléphone à l’horizontale, c’est mieux pour jouer.</p>
+</main>
+<noscript><p style="position:relative;z-index:3;padding:1rem">Le jeu n’a pas pu s’ouvrir dans ce navigateur. Essaie un autre navigateur, ou la version Android.</p></noscript>
+<script src="../assets/play.js" defer></script>
+</body>
+</html>
