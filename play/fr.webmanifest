@@ -1,0 +1,33 @@
+{
+ "name": "Sahra Douz",
+ "short_name": "Sahra Douz",
+ "description": "Tu arrives au souk de Douz les mains vides. Tu portes des caisses, tu achètes, tu vends, et tu vas chaque fois plus loin dans le sable. Jeu 3D gratuit, sur Android et dans le navigateur.",
+ "lang": "fr",
+ "dir": "ltr",
+ "start_url": "fr.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#ffb184",
+ "theme_color": "#ff9d86",
+ "icons": [
+  {
+   "src": "../assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

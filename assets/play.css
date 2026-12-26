@@ -22,3 +22,12 @@ button,#get{min-height:56px;padding:.4em 1.7em;border:0;border-radius:99px;backg
 .turn{display:none}
 @media (orientation:portrait) and (pointer:coarse),(max-width:500px) and (orientation:portrait){.turn{display:block}}
 @media (max-height:430px){.way{height:74px}#gate{gap:.4rem;padding-top:2.6rem}}
+/* full screen on a phone: top right, beside the money figure; upright it goes under the bag and the binoculars */
+#full{position:fixed;z-index:3;top:calc(4px + env(safe-area-inset-top));right:calc(4px + env(safe-area-inset-right));width:44px;height:44px;min-height:44px;padding:9px;border-radius:12px;background:#17120dbf;touch-action:manipulation}
+#full svg{width:26px;height:26px;fill:none;stroke:#fff3dc;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#full .leave,#full.on .enter{display:none}#full.on .leave{display:inline}#full.on{opacity:.65}
+@media (orientation:portrait){#full{top:calc(112px + env(safe-area-inset-top))}}
+#a2hs{position:fixed;z-index:4;top:calc(52px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,28rem);display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border-radius:16px;background:#3b0c45;color:#fff3dc;font-size:.95rem;line-height:1.45;text-align:start;box-shadow:0 6px 24px #0005;touch-action:manipulation}
+#a2hs p{flex:1}
+#a2hs button{min-height:44px;padding:0 1.1em;background:#fff3dc;color:#3b0c45;font-size:1em;flex:none}
+@media (max-height:430px){#a2hs{top:calc(4px + env(safe-area-inset-top))}}

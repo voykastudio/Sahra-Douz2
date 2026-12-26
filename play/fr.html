@@ -11,6 +11,11 @@
 <meta property="og:image" content="https://voykastudio.github.io/Sahra-Douz2/assets/og.jpg">
 <link rel="icon" type="image/png" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="manifest" href="fr.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sahra Douz">
 <link rel="stylesheet" href="../assets/play.css">
 <script>for(const k of['pagereveal','pageswap'])addEventListener(k,e=>{const v=e.viewTransition;if(v)for(const q of[v.ready,v.finished,v.updateCallbackDone])q&&q.catch(()=>{})})</script>
 </head>
@@ -20,12 +25,19 @@
   <a class="back" href="../fr/">Retour au site</a>
   <h1 lang="en" dir="ltr" aria-label="Jouer à Sahra Douz">Sahra Douz</h1>
   <div class="way" aria-hidden="true"><i class="stars"></i><i class="walkers"></i><b></b></div>
-  <p id="say" role="status">Le jeu se charge dans le navigateur : environ 22 Mo la première fois. Pour l’instant, il parle le parler des Mérazig.</p>
+  <p id="say" role="status">Le jeu se charge dans le navigateur : environ 22 Mo la première fois.</p>
   <progress id="bar" max="100" value="0" aria-label="La caravane est en route..." hidden></progress>
   <button id="start" type="button">Charger le jeu</button>
-  <a id="get" href="../download/SahraDouz-0.8.0.apk" download hidden>Télécharger pour Android</a>
+  <a id="get" href="../download/SahraDouz-0.8.1.apk" download hidden>Télécharger pour Android</a>
   <p class="turn">Tourne ton téléphone à l’horizontale, c’est mieux pour jouer.</p>
 </main>
+<button id="full" type="button" hidden aria-label="Plein écran" title="Plein écran" data-enter="Plein écran" data-leave="Quitter le plein écran">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="leave" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+</button>
+<aside id="a2hs" role="note" hidden>
+  <p dir="auto">Pour jouer en plein écran : touche Partager, puis « Sur l’écran d’accueil ».</p>
+  <button type="button">Compris</button>
+</aside>
 <noscript><p style="position:relative;z-index:3;padding:1rem">Le jeu n’a pas pu s’ouvrir dans ce navigateur. Essaie un autre navigateur, ou la version Android.</p></noscript>
 <script src="../assets/play.js" defer></script>
 </body>

@@ -1,0 +1,33 @@
+{
+ "name": "Sahra Douz",
+ "short_name": "Sahra Douz",
+ "description": "You reach the souk of Douz with empty hands. Carry crates, buy and sell, and go farther into the sand each time. A free 3D game for Android and the browser.",
+ "lang": "en",
+ "dir": "ltr",
+ "start_url": "en.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#ffb184",
+ "theme_color": "#ff9d86",
+ "icons": [
+  {
+   "src": "../assets/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

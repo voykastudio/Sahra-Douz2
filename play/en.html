@@ -11,6 +11,11 @@
 <meta property="og:image" content="https://voykastudio.github.io/Sahra-Douz2/assets/og.jpg">
 <link rel="icon" type="image/png" href="../assets/icon.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="manifest" href="en.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sahra Douz">
 <link rel="stylesheet" href="../assets/play.css">
 <script>for(const k of['pagereveal','pageswap'])addEventListener(k,e=>{const v=e.viewTransition;if(v)for(const q of[v.ready,v.finished,v.updateCallbackDone])q&&q.catch(()=>{})})</script>
 </head>
@@ -20,12 +25,19 @@
   <a class="back" href="../en/">Back to the site</a>
   <h1 lang="en" dir="ltr" aria-label="Play Sahra Douz">Sahra Douz</h1>
   <div class="way" aria-hidden="true"><i class="stars"></i><i class="walkers"></i><b></b></div>
-  <p id="say" role="status">The game loads in your browser: about 22 MB the first time. For now it speaks the speech of the Merazig.</p>
+  <p id="say" role="status">The game loads in your browser: about 22 MB the first time.</p>
   <progress id="bar" max="100" value="0" aria-label="The caravan is on its way..." hidden></progress>
   <button id="start" type="button">Load the game</button>
-  <a id="get" href="../download/SahraDouz-0.8.0.apk" download hidden>Download for Android</a>
+  <a id="get" href="../download/SahraDouz-0.8.1.apk" download hidden>Download for Android</a>
   <p class="turn">Turn your phone sideways, the game is better that way.</p>
 </main>
+<button id="full" type="button" hidden aria-label="Full screen" title="Full screen" data-enter="Full screen" data-leave="Leave full screen">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="leave" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+</button>
+<aside id="a2hs" role="note" hidden>
+  <p dir="auto">To play on the whole screen: tap Share, then “Add to Home Screen”.</p>
+  <button type="button">Got it</button>
+</aside>
 <noscript><p style="position:relative;z-index:3;padding:1rem">The game could not open in this browser. Try another browser, or the Android version.</p></noscript>
 <script src="../assets/play.js" defer></script>
 </body>

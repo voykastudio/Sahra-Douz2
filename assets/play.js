@@ -1,7 +1,7 @@
 /* The door of the browser game: shows the way while the game loads. Replaces only Godot's own page; its files are untouched.
    After a new export, copy the new sizes of index.pck and index.wasm from its index.html into SIZES (they only feed the bar). */
 (() => {
-  const SIZES = { 'index.pck': 13353648, 'index.wasm': 32012415 };
+  const SIZES = { 'index.pck': 13363972, 'index.wasm': 32012415 };
   const CONFIG = { args: [], canvasResizePolicy: 2, emscriptenPoolSize: 8, ensureCrossOriginIsolationHeaders: true, executable: 'index', experimentalVK: false, fileSizes: SIZES, focusCanvas: true, gdextensionLibs: [], godotPoolSize: 4 };
   const $ = id => document.getElementById(id), gate = $('gate'), say = $('say'), bar = $('bar'), start = $('start');
   const fail = e => { console.warn(e); say.textContent = gate.dataset.fail; bar.hidden = true; start.hidden = true; $('get').hidden = false; };
@@ -25,6 +25,32 @@
   };
   walk(0); gate.style.setProperty('--p', .25);
 
+  // the whole screen on a phone: a button where the browser can do it; on an iPhone, which cannot, one word about the home screen
+  const full = $('full'), tip = $('a2hs'), root = document.documentElement;
+  const enter = root.requestFullscreen || root.webkitRequestFullscreen, leave = document.exitFullscreen || document.webkitExitFullscreen;
+  const filled = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  // asked once, at the start: in full screen "display-mode" answers yes too
+  const app = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  const phone = matchMedia('(pointer: coarse)').matches, KEY = 'sahra.a2hs';
+  const offer = () => { if (phone && !app && enter) full.hidden = false; };
+  const turned = () => {
+    const on = filled(), word = on ? full.dataset.leave : full.dataset.enter;
+    full.classList.toggle('on', on); full.title = word; full.setAttribute('aria-label', word); $('canvas').focus();
+  };
+  for (const k of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(k, turned);
+  full.addEventListener('click', async () => {
+    try {
+      if (filled()) await leave.call(document);
+      else { await enter.call(root, { navigationUI: 'hide' }); await screen.orientation.lock('landscape'); }
+    } catch (e) { /* a browser may refuse the lock, or the screen */ }
+    $('canvas').focus();
+  });
+  if (phone && !app && !enter) {
+    let told = false; try { told = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage closed */ }
+    tip.hidden = told;
+    tip.querySelector('button').addEventListener('click', () => { tip.hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) { /* asked again next time */ } });
+  }
+
   const go = () => {
     if (busy) return; busy = true;
     start.hidden = true; bar.hidden = false; say.textContent = gate.dataset.load; requestAnimationFrame(walk);
@@ -38,7 +64,7 @@
         new Engine(CONFIG).startGame({ onProgress: n => {
           const p = Math.min(1, n / total); bar.value = p * 100; gate.style.setProperty('--p', .25 + p * .75);
           if (p >= .995) { bar.removeAttribute('value'); say.textContent = gate.dataset.almost; }
-        } }).then(() => { gone = true; gate.classList.add('gone'); gate.inert = true; $('canvas').focus(); }, fail);
+        } }).then(() => { gone = true; gate.classList.add('gone'); gate.inert = true; $('canvas').focus(); offer(); }, fail);
       } catch (e) { fail(e); }
     };
     document.body.append(s);
