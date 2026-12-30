@@ -1,7 +1,7 @@
 /* The door of the browser game: shows the way while the game loads. Replaces only Godot's own page; its files are untouched.
    After a new export, copy the new sizes of index.pck and index.wasm from its index.html into SIZES (they only feed the bar). */
 (() => {
-  const SIZES = { 'index.pck': 16177776, 'index.wasm': 32012415 };
+  const SIZES = { 'index.pck': 18655384, 'index.wasm': 32012415 };
   const CONFIG = { args: [], canvasResizePolicy: 2, emscriptenPoolSize: 8, ensureCrossOriginIsolationHeaders: true, executable: 'index', experimentalVK: false, fileSizes: SIZES, focusCanvas: true, gdextensionLibs: [], godotPoolSize: 4 };
   const $ = id => document.getElementById(id), gate = $('gate'), say = $('say'), bar = $('bar'), start = $('start');
   const fail = e => { console.warn(e); say.textContent = gate.dataset.fail; bar.hidden = true; start.hidden = true; $('get').hidden = false; };
